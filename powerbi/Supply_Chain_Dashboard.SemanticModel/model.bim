@@ -1,0 +1,418 @@
+{
+  "compatibilityLevel": 1550,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "products",
+        "columns": [
+          {
+            "name": "sku",
+            "dataType": "string",
+            "sourceColumn": "sku",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "supplier_id",
+            "dataType": "string",
+            "sourceColumn": "supplier_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "sourceColumn": "category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "unit_cost",
+            "dataType": "double",
+            "sourceColumn": "unit_cost",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "products",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\products.csv\"), [Delimiter=\",\", Encoding=65001]),",
+                "    Headers = Table.PromoteHeaders(Source),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"sku\", type text}, {\"supplier_id\", type text}, {\"category\", type text}, {\"unit_cost\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "suppliers",
+        "columns": [
+          {
+            "name": "supplier_id",
+            "dataType": "string",
+            "sourceColumn": "supplier_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "supplier_name",
+            "dataType": "string",
+            "sourceColumn": "supplier_name",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "suppliers",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\suppliers.csv\"), [Delimiter=\",\", Encoding=65001]),",
+                "    Headers = Table.PromoteHeaders(Source),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"supplier_id\", type text}, {\"supplier_name\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "inventory_weekly",
+        "columns": [
+          {
+            "name": "sku",
+            "dataType": "string",
+            "sourceColumn": "sku",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "week",
+            "dataType": "dateTime",
+            "sourceColumn": "week",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "demand",
+            "dataType": "int64",
+            "sourceColumn": "demand",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "units_sold",
+            "dataType": "int64",
+            "sourceColumn": "units_sold",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "closing_stock",
+            "dataType": "int64",
+            "sourceColumn": "closing_stock",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "inventory_weekly",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\inventory_weekly.csv\"), [Delimiter=\",\", Encoding=65001]),",
+                "    Headers = Table.PromoteHeaders(Source),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"sku\", type text}, {\"week\", type date}, {\"demand\", Int64.Type}, {\"units_sold\", Int64.Type}, {\"closing_stock\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Fill Rate %",
+            "expression": "DIVIDE(SUM(inventory_weekly[units_sold]),SUM(inventory_weekly[demand]))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Lost Units",
+            "expression": "SUM(inventory_weekly[demand])-SUM(inventory_weekly[units_sold])",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "purchase_orders",
+        "columns": [
+          {
+            "name": "po_id",
+            "dataType": "string",
+            "sourceColumn": "po_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sku",
+            "dataType": "string",
+            "sourceColumn": "sku",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "supplier_id",
+            "dataType": "string",
+            "sourceColumn": "supplier_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_date",
+            "dataType": "dateTime",
+            "sourceColumn": "order_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "promised_date",
+            "dataType": "dateTime",
+            "sourceColumn": "promised_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "received_date",
+            "dataType": "dateTime",
+            "sourceColumn": "received_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "ordered_qty",
+            "dataType": "int64",
+            "sourceColumn": "ordered_qty",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "received_qty",
+            "dataType": "int64",
+            "sourceColumn": "received_qty",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "defect_qty",
+            "dataType": "int64",
+            "sourceColumn": "defect_qty",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "purchase_orders",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\purchase_orders.csv\"), [Delimiter=\",\", Encoding=65001]),",
+                "    Headers = Table.PromoteHeaders(Source),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"po_id\", type text}, {\"sku\", type text}, {\"supplier_id\", type text}, {\"order_date\", type date}, {\"promised_date\", type date}, {\"received_date\", type date}, {\"ordered_qty\", Int64.Type}, {\"received_qty\", Int64.Type}, {\"defect_qty\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Received POs",
+            "expression": "COUNTROWS(FILTER(purchase_orders,NOT ISBLANK(purchase_orders[received_date])))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "OTIF %",
+            "expression": "DIVIDE(COUNTROWS(FILTER(purchase_orders,NOT ISBLANK(purchase_orders[received_date]) && purchase_orders[received_date]<=purchase_orders[promised_date] && purchase_orders[received_qty]>=purchase_orders[ordered_qty])),[Received POs])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Defect %",
+            "expression": "DIVIDE(SUM(purchase_orders[defect_qty]),SUM(purchase_orders[received_qty]))",
+            "formatString": "0.0%"
+          }
+        ]
+      },
+      {
+        "name": "sku_planning",
+        "columns": [
+          {
+            "name": "sku",
+            "dataType": "string",
+            "sourceColumn": "sku",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "avg_demand",
+            "dataType": "double",
+            "sourceColumn": "avg_demand",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sd_demand",
+            "dataType": "double",
+            "sourceColumn": "sd_demand",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "demand",
+            "dataType": "int64",
+            "sourceColumn": "demand",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "current_stock",
+            "dataType": "int64",
+            "sourceColumn": "current_stock",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "supplier_id",
+            "dataType": "string",
+            "sourceColumn": "supplier_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "sourceColumn": "category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "unit_cost",
+            "dataType": "double",
+            "sourceColumn": "unit_cost",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "annual_value",
+            "dataType": "double",
+            "sourceColumn": "annual_value",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "abc",
+            "dataType": "string",
+            "sourceColumn": "abc",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "xyz",
+            "dataType": "string",
+            "sourceColumn": "xyz",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "avg_lead_weeks",
+            "dataType": "double",
+            "sourceColumn": "avg_lead_weeks",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sd_lead_weeks",
+            "dataType": "double",
+            "sourceColumn": "sd_lead_weeks",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "on_order",
+            "dataType": "int64",
+            "sourceColumn": "on_order",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculated",
+            "name": "Reorder Point",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "expression": "VAR ss = ROUNDUP(NORM.S.INV(0.95) * SQRT(ROUND(sku_planning[avg_lead_weeks],2) * ROUND(sku_planning[sd_demand],2)^2 + ROUND(sku_planning[avg_demand],2)^2 * ROUND(sku_planning[sd_lead_weeks],2)^2), 0) RETURN ROUNDUP(ROUND(sku_planning[avg_demand],2) * ROUND(sku_planning[avg_lead_weeks],2) + ss, 0)"
+          },
+          {
+            "type": "calculated",
+            "name": "Action",
+            "dataType": "string",
+            "expression": "IF(sku_planning[current_stock] + sku_planning[on_order] <= sku_planning[Reorder Point], \"REORDER\", \"OK\")"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "sku_planning",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\sku_planning.csv\"), [Delimiter=\",\", Encoding=65001]),",
+                "    Headers = Table.PromoteHeaders(Source),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"sku\", type text}, {\"avg_demand\", type number}, {\"sd_demand\", type number}, {\"demand\", Int64.Type}, {\"current_stock\", Int64.Type}, {\"supplier_id\", type text}, {\"category\", type text}, {\"unit_cost\", type number}, {\"annual_value\", type number}, {\"abc\", type text}, {\"xyz\", type text}, {\"avg_lead_weeks\", type number}, {\"sd_lead_weeks\", type number}, {\"on_order\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "SKU Count",
+            "expression": "COUNTROWS(sku_planning)",
+            "formatString": "0"
+          },
+          {
+            "name": "SKUs to Reorder",
+            "expression": "COUNTROWS(FILTER(sku_planning,sku_planning[Action]=\"REORDER\"))+0",
+            "formatString": "0"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "8ebd44a6-8b3c-463e-830f-6a04caf1917d",
+        "fromTable": "inventory_weekly",
+        "fromColumn": "sku",
+        "toTable": "products",
+        "toColumn": "sku"
+      },
+      {
+        "name": "7dda28b2-d2c3-4ef3-a679-fe5d2d1df185",
+        "fromTable": "purchase_orders",
+        "fromColumn": "sku",
+        "toTable": "products",
+        "toColumn": "sku"
+      },
+      {
+        "name": "9ca4ab9f-4fcd-445a-8da9-f2cb472760e8",
+        "fromTable": "purchase_orders",
+        "fromColumn": "supplier_id",
+        "toTable": "suppliers",
+        "toColumn": "supplier_id"
+      },
+      {
+        "name": "80f2c63a-6081-4120-8314-8a0b2d5c8723",
+        "fromTable": "sku_planning",
+        "fromColumn": "sku",
+        "toTable": "products",
+        "toColumn": "sku"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "kind": "m",
+        "expression": "\"C:\\supply-chain-analytics\\data\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ]
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "config": "{\"version\": \"5.43\", \"themeCollection\": {}, \"activeSectionIndex\": 0}",
+  "layoutOptimization": 0,
+  "sections": [
+    {
+      "name": "ReportSection0",
+      "displayName": "Executive Dashboard",
+      "ordinal": 0,
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 8,
+          "z": 0,
+          "width": 700,
+          "height": 55,
+          "config": "{\"name\": \"609446746a444146980b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 8, \"z\": 0, \"width\": 700, \"height\": 55}}], \"singleVisual\": {\"visualType\": \"textbox\", \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Supply Chain Executive Dashboard\", \"textStyle\": {\"fontSize\": \"24pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 890,
+          "y": 8,
+          "z": 1,
+          "width": 180,
+          "height": 60,
+          "config": "{\"name\": \"135fb5b7eebb4c5db798\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 890, \"y\": 8, \"z\": 1, \"width\": 180, \"height\": 60}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"products.category\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"products\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"category\"}, \"Name\": \"products.category\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Category'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1080,
+          "y": 8,
+          "z": 2,
+          "width": 180,
+          "height": 60,
+          "config": "{\"name\": \"3a5531e6c6124bbd964a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1080, \"y\": 8, \"z\": 2, \"width\": 180, \"height\": 60}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"suppliers.supplier_name\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"suppliers\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"supplier_name\"}, \"Name\": \"suppliers.supplier_name\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Supplier (PO visuals)'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 75,
+          "z": 3,
+          "width": 218,
+          "height": 120,
+          "config": "{\"name\": \"0458b8d9840a40cca8cb\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 75, \"z\": 3, \"width\": 218, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"inventory_weekly.Fill Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"inventory_weekly\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Fill Rate %\"}, \"Name\": \"inventory_weekly.Fill Rate %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Fill Rate %'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 250,
+          "y": 75,
+          "z": 4,
+          "width": 218,
+          "height": 120,
+          "config": "{\"name\": \"3cb917aa4e804505962f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 250, \"y\": 75, \"z\": 4, \"width\": 218, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"purchase_orders.OTIF %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"purchase_orders\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"OTIF %\"}, \"Name\": \"purchase_orders.OTIF %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Supplier OTIF %'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 480,
+          "y": 75,
+          "z": 5,
+          "width": 218,
+          "height": 120,
+          "config": "{\"name\": \"8dac8b32b9cb43d4a7b6\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 480, \"y\": 75, \"z\": 5, \"width\": 218, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"inventory_weekly.Lost Units\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"inventory_weekly\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Lost Units\"}, \"Name\": \"inventory_weekly.Lost Units\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Lost Units'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 710,
+          "y": 75,
+          "z": 6,
+          "width": 218,
+          "height": 120,
+          "config": "{\"name\": \"e7e0e1eb8d624729a46a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 710, \"y\": 75, \"z\": 6, \"width\": 218, \"height\": 120}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"sku_planning.SKUs to Reorder\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"sku_planning\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"SKUs to Reorder\"}, \"Name\": \"sku_planning.SKUs to Reorder\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'SKUs to Reorder'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 940,
+          "y": 75,
+          "z": 7,
+          "width": 320,
+          "height": 190,
+          "config": "{\"name\": \"3478794d8d4c44e9a274\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 940, \"y\": 75, \"z\": 7, \"width\": 320, \"height\": 190}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"projections\": {\"Category\": [{\"queryRef\": \"sku_planning.abc\"}], \"Y\": [{\"queryRef\": \"sku_planning.SKU Count\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"sku_planning\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"abc\"}, \"Name\": \"sku_planning.abc\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"SKU Count\"}, \"Name\": \"sku_planning.SKU Count\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'SKUs by ABC class'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 205,
+          "z": 8,
+          "width": 910,
+          "height": 220,
+          "config": "{\"name\": \"7417a1a938ab4b58ae20\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 205, \"z\": 8, \"width\": 910, \"height\": 220}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"inventory_weekly.week\"}], \"Y\": [{\"queryRef\": \"inventory_weekly.Fill Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"inventory_weekly\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"week\"}, \"Name\": \"inventory_weekly.week\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Fill Rate %\"}, \"Name\": \"inventory_weekly.Fill Rate %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Weekly fill rate'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 435,
+          "z": 9,
+          "width": 450,
+          "height": 275,
+          "config": "{\"name\": \"eb9dea2bdcb04cb3a93a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 435, \"z\": 9, \"width\": 450, \"height\": 275}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"suppliers.supplier_name\"}], \"Y\": [{\"queryRef\": \"purchase_orders.OTIF %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"suppliers\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"purchase_orders\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"supplier_name\"}, \"Name\": \"suppliers.supplier_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"OTIF %\"}, \"Name\": \"purchase_orders.OTIF %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Supplier OTIF %'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 480,
+          "y": 435,
+          "z": 10,
+          "width": 450,
+          "height": 275,
+          "config": "{\"name\": \"a7292dcdcf4e4490bfe2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 480, \"y\": 435, \"z\": 10, \"width\": 450, \"height\": 275}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"suppliers.supplier_name\"}], \"Y\": [{\"queryRef\": \"purchase_orders.Defect %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"suppliers\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"purchase_orders\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"supplier_name\"}, \"Name\": \"suppliers.supplier_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Defect %\"}, \"Name\": \"purchase_orders.Defect %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Supplier defect %'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 940,
+          "y": 275,
+          "z": 11,
+          "width": 320,
+          "height": 435,
+          "config": "{\"name\": \"8ac4a1d3a45e4f8d835a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 940, \"y\": 275, \"z\": 11, \"width\": 320, \"height\": 435}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"products.sku\"}], \"Y\": [{\"queryRef\": \"inventory_weekly.Lost Units\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"products\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"inventory_weekly\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"sku\"}, \"Name\": \"products.sku\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Lost Units\"}, \"Name\": \"inventory_weekly.Lost Units\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Lost units by SKU'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    }
+  ]
+}

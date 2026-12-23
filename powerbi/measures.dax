@@ -1,0 +1,19 @@
+-- Create each as a new measure. Table names match the CSV file names.
+Fill Rate % = DIVIDE ( SUM ( inventory_weekly[units_sold] ), SUM ( inventory_weekly[demand] ) )
+
+Lost Units = SUM ( inventory_weekly[demand] ) - SUM ( inventory_weekly[units_sold] )
+
+Received POs = CALCULATE ( COUNTROWS ( purchase_orders ), NOT ISBLANK ( purchase_orders[received_date] ) )
+
+OTIF % =
+DIVIDE (
+    COUNTROWS (
+        FILTER ( purchase_orders,
+            NOT ISBLANK ( purchase_orders[received_date] )
+                && purchase_orders[received_date] <= purchase_orders[promised_date]
+                && purchase_orders[received_qty] >= purchase_orders[ordered_qty] )
+    ),
+    [Received POs]
+)
+
+Defect % = DIVIDE ( SUM ( purchase_orders[defect_qty] ), SUM ( purchase_orders[received_qty] ) )
